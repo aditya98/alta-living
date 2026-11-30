@@ -1,0 +1,10 @@
+project_id = "alta-living"
+
+# New publishable keys aren't JWTs. Functions explicitly validate user sessions
+# via Supabase Auth getUser; disabling the gateway check is NOT anonymous access.
+[functions.living-assistant]
+verify_jwt = false
+[functions.assistant-voice]
+verify_jwt = false
+[functions.sync-public-events]
+verify_jwt = false

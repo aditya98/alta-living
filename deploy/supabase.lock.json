@@ -1,0 +1,27 @@
+{
+  "repository": "supabase/supabase",
+  "revision": "ce6c5e71faf021016a4da1fe9cbb51a65750c972",
+  "root_files": {"LICENSE": "49ea124025275674563eeff03af0f653ca49fdc0"},
+  "files": {
+    ".env.example": "b139ee0e761e2f182d9c2d0ebfe22c41481a8564",
+    "docker-compose.yml": "0aa00a3ccf8efbd17f0530ffd453daac81fe68e5",
+    "volumes/api/envoy/cds.yaml": "a65750d733aae67a0bde8dcd25a86017e7d42330",
+    "volumes/api/envoy/docker-entrypoint.sh": "2c67584a30e151879e11b21939b9f1ed9857a38f",
+    "volumes/api/envoy/envoy.yaml": "def443b68817921d98180b58d558006a2f86233f",
+    "volumes/api/envoy/lds.template.yaml": "b28723dc902366c821bccb4bb2d3f04af978cd3e",
+    "volumes/db/_supabase.sql": "6236ae1bccc21f929362bb617947174ccd1519d3",
+    "volumes/db/jwt.sql": "09a728366624abe35e2a54cdda333a5c5d5f3ebe",
+    "volumes/db/logs.sql": "255c0f407b8d5b1c72b75c4daad0ca4fe3ff3eef",
+    "volumes/db/pooler.sql": "162c5b96aae50ab4c03b034a2d096898b1df4cd0",
+    "volumes/db/realtime.sql": "4d4b9ffb912b9312dd78257956c180f12913264d",
+    "volumes/db/roles.sql": "8f7161a6db66d75288722b60577ed30c81cc4f62",
+    "volumes/db/webhooks.sql": "fe273decb89efc18c75e6f4a77953402c8f36555",
+    "volumes/functions/deno.jsonc": "db206e8f4672a6a07efdc38f487de0ecfd3dee52",
+    "volumes/functions/main/events/index.ts": "03451d55ea7c8ae37a74a2f67e90de9bc16c9cf9",
+    "volumes/functions/main/index.ts": "da05d1a15d2a4070764458026eda87386c18a811",
+    "volumes/functions/main/logging.ts": "f4646ef4630cd87490a59b61c71ab4b6f494a897",
+    "volumes/functions/main/memory-pressure.ts": "1b0a72fe8d8aab2d21319bb28da2f2e79af7b8c6",
+    "volumes/pooler/pooler.exs": "06f05e1b4acde4c34b25a136c6a701e651655a44",
+    "volumes/realtime/docker-entrypoint.sh": "66378ff0195ee6eb46c8ec10a85f2a828e985301"
+  }
+}

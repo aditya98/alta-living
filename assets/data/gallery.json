@@ -1,0 +1,40 @@
+{
+  "harbour": [
+    {
+      "asset": "assets/images/harbour-gallery-1.jpg",
+      "source": "https://www.altaliving.in/homes/harbour/01-2bhk-shared-living-room.jpg"
+    },
+    {
+      "asset": "assets/images/harbour-gallery-2.jpg",
+      "source": "https://www.altaliving.in/homes/harbour/02-1bhk-bedroom.jpg"
+    }
+  ],
+  "cedar": [
+    {
+      "asset": "assets/images/cedar-gallery-1.jpg",
+      "source": "https://www.altaliving.in/homes/cedar/02-bedroom-1.jpg"
+    }
+  ],
+  "lantern": [
+    {
+      "asset": "assets/images/lantern-gallery-1.jpg",
+      "source": "https://www.altaliving.in/homes/lantern/01-living-room.jpg"
+    }
+  ],
+  "linden": [
+    {
+      "asset": "assets/images/linden-gallery-1.jpg",
+      "source": "https://www.altaliving.in/homes/linden/02-2nd-floor-living-room.jpg"
+    }
+  ],
+  "skyline": [
+    {
+      "asset": "assets/images/skyline-gallery-1.jpg",
+      "source": "https://www.altaliving.in/homes/skyline/02-bedroom.jpg"
+    },
+    {
+      "asset": "assets/images/skyline-gallery-2.jpg",
+      "source": "https://www.altaliving.in/homes/skyline/03-kitchen.jpg"
+    }
+  ]
+}

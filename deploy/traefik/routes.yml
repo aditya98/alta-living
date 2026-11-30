@@ -1,0 +1,48 @@
+http:
+  routers:
+    supabase-api:
+      rule: 'Host(`{{ env "SUPABASE_HOST" }}`) && (PathPrefix(`/auth/v1`) || PathPrefix(`/rest/v1`) || PathPrefix(`/storage/v1`) || PathPrefix(`/realtime/v1`) || PathPrefix(`/functions/v1`))'
+      entryPoints: [{{ if eq (env "TRAEFIK_TLS_ENABLED") "true" }}websecure{{ else }}web{{ end }}]
+      service: supabase-api
+      middlewares: [safe-headers]
+      {{ if eq (env "TRAEFIK_TLS_ENABLED") "true" }}
+      tls:
+        certResolver: letsencrypt
+      {{ end }}
+    n8n-editor:
+      rule: 'Host(`{{ env "N8N_HOST" }}`)'
+      priority: 100
+      entryPoints: [{{ if eq (env "TRAEFIK_TLS_ENABLED") "true" }}websecure{{ else }}web{{ end }}]
+      service: n8n
+      middlewares: [admin-only, safe-headers]
+      {{ if eq (env "TRAEFIK_TLS_ENABLED") "true" }}
+      tls:
+        certResolver: letsencrypt
+      {{ end }}
+    n8n-webhooks:
+      rule: 'Host(`{{ env "N8N_HOST" }}`) && PathPrefix(`/webhook/`)'
+      priority: 200
+      entryPoints: [{{ if eq (env "TRAEFIK_TLS_ENABLED") "true" }}websecure{{ else }}web{{ end }}]
+      service: n8n
+      middlewares: [webhook-rate, safe-headers]
+      {{ if eq (env "TRAEFIK_TLS_ENABLED") "true" }}
+      tls:
+        certResolver: letsencrypt
+      {{ end }}
+  services:
+    supabase-api:
+      loadBalancer:
+        servers: [{url: 'http://alta-supabase-api:8000'}]
+    n8n:
+      loadBalancer:
+        servers: [{url: 'http://alta-n8n:5678'}]
+  middlewares:
+    admin-only:
+      ipAllowList:
+        sourceRange: {{ env "N8N_ADMIN_ALLOWED_CIDRS_JSON" }}
+    webhook-rate:
+      rateLimit: {average: 30, burst: 60}
+    safe-headers:
+      headers:
+        contentTypeNosniff: true
+        referrerPolicy: same-origin
