@@ -12,5 +12,6 @@
 - [Design direction](design-direction.md): Airbnb/Mindtrip-inspired layouts using Alta's existing colours and locally bundled Inter typography.
 - [Profiles & social login](social-login-profiles.md): private user profiles, Google/Apple/Facebook configuration and callback/release boundaries.
 - [Docker / Traefik / n8n](../deploy/README.md): pinned Supabase service stack, isolated automation PostgreSQL, proxy routes and startup/production requirements.
+- [Hosted review deployment](hosted-deployment.md): Supabase initialization, Vercel configuration and the distinction between draft review inventory and operational readiness.
 
 **Read the status labels:** code present does not mean configured, deployed, licensed, native-validated or production-ready.

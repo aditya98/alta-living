@@ -838,6 +838,10 @@ class AltaShell extends StatelessWidget {
                             child: Text(
                               controller.repository.isDemo
                                   ? 'DEMO EXPERIENCE · Sample availability & draft policies. No real booking or payment.'
+                                  : const bool.fromEnvironment(
+                                      'INVENTORY_REVIEW_MODE',
+                                    )
+                                  ? 'REVIEW INVENTORY · Example units and draft terms. No confirmed reservation or payment.'
                                   : 'Booking requests require Alta approval. Review each home’s terms before requesting.',
                               style: const TextStyle(
                                 fontSize: 10,
