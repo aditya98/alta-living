@@ -7,6 +7,7 @@ This records what exists in the project, not what Airbnb/Mindtrip offer. Product
 | Area | Current implementation | Status / limits |
 |---|---|---|
 | Platforms | Android, iOS, web project targets; shared Dart domain/repositories | Web release, Android debug and iOS simulator builds succeeded; production signing and physical-device validation outstanding |
+| Hosted review app | Vercel web connected to Supabase project gjufjuvjyltvrkxqqepz; eight clearly labelled draft sample homes | Live at https://alta-living.vercel.app; all seven migrations applied; no finalized inventory, activated social/AI providers or commercial readiness claim |
 | Navigation | Desktop sidebar/tablet rail, mobile bottom navigation, grouped workspace launcher, standalone search and shortcut | Working locally; adaptive layout tests |
 | In-app help | Optional first-visit app tour; skip/back/next/replay via Help; listing-specific property guide | No sign-in; versioned device-local dismissal/completion, separate from profile preferences; no provider calls |
 | Discovery | Search, bedrooms, budget, dates, availability, sorting, map/list | Server paging implementation; no unbounded catalog response |

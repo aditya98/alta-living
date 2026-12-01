@@ -1,6 +1,6 @@
 # Validation record
 
-Environment: Flutter 3.47.7 / Dart 3.13.5, macOS. No production site deployment, cloud project creation or paid AI/voice calls were performed.
+Original local validation environment: Flutter 3.47.7 / Dart 3.13.5, macOS. A hosted **review deployment** was added on 1 December 2026 (see below). No paid AI/voice calls were performed.
 
 ## Completed checks
 
@@ -17,7 +17,16 @@ Environment: Flutter 3.47.7 / Dart 3.13.5, macOS. No production site deployment,
 - User-profile and social-login changes passed analyzer, all Flutter tests, all database checks and web/Android/iOS simulator builds. Provider tests use deterministic fixtures with no network/auth provider calls; real Google/Apple/Facebook and hosted Supabase callback flows remain unconfigured/unvalidated. Profile presentation was reviewed in the browser.
 - Explicit navigation transitions passed analyzer, the full Flutter suite and web/Android/iOS simulator builds. Section navigation no longer uses platform-dependent pushes; detail back navigation preserves the prior search state.
 - **15 static deployment checks passed:** locked Supabase source hashes/licence, compose YAML shapes, pinned service tags, bind assets, database/port isolation, persistent volumes/health-check declarations, n8n safeguards, local/TLS proxy templates (including IPv6 CIDRs), production command retention and temporary-file credential initialization/overwrite guards. These are not Docker runtime checks.
-- **Container execution is blocked:** no Docker CLI/Desktop installation was found. `deploy/manage.py check` reports this rather than simulating success. No production `.env`, running backend/n8n containers, cloud deployment, workflows or certificates were created. Upstream Supabase sources were fetched and hash-verified; actual `docker compose config`, startup/health, networking, TLS and restore acceptance remain outstanding.
+- **Container execution is blocked:** no Docker CLI/Desktop installation was found. `deploy/manage.py check` reports this rather than simulating success. No production `.env`, running Docker backend/n8n containers or activated workflows were created. Upstream Supabase sources were fetched and hash-verified; actual `docker compose config`, startup/health, networking, TLS and restore acceptance remain outstanding. The managed review deployment below is separate from this Docker stack.
+
+## Hosted review deployment — 1 December 2026
+
+- User-authorized initialization of existing Supabase project `gjufjuvjyltvrkxqqepz`: readonly preflight found an empty public schema, then all seven migrations and draft sample/gallery/event data were applied transactionally.
+- Hosted metadata: eight review homes, zero finalized homes; all 12 public application tables have RLS enabled. The migration registry is separately RLS-protected and revoked from client roles.
+- Live anonymous API checks: discovery HTTP 200/eight draft homes; private units denied; workspace RPC returns “Sign in first.” No real user account, booking, operator approval or paid provider call was created by these checks.
+- Vercel review app deployed at `https://alta-living.vercel.app`; cloud Flutter build succeeded; browser shows the review label and eight server results without console errors. Root/deep route, JS and image HTTP checks passed.
+- Four no-network Vercel build tests passed: missing configuration rejection, service-role key rejection, explicit review/provider flags and non-immutable asset caching. Flutter analyzer and all 54 tests passed again before the hosting commit.
+- Supabase auth URL settings were updated for the confirmed Vercel hostname. These checks do not certify email deliverability, new-user authentication, Google/Apple/Facebook, staff operations or physical-device acceptance. See `hosted-deployment.md` for setup and remaining release gates.
 
 ## Test-driven fixes
 
